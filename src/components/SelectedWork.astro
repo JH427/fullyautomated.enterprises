@@ -7,7 +7,16 @@ const { detailed = false } = Astro.props;
   <div class="work-index">{item.number} / {item.lane}</div>
   <div class="work-body"><span class="maturity">{item.stage}</span><h3>{item.title}</h3><p>{item.description}</p>{detailed && <p class="limitation">{item.limit}</p>}
   <div class="work-links">{item.evidence ? <a href={item.evidence}>{item.link} ↗</a> : <span class="small-note">Local work · public artifact not available</span>}{!detailed && <a href={`/work#${item.id}`}>Project notes <span aria-hidden="true">↗</span></a>}</div></div>
-  <div class={`specimen ${item.image}`} aria-hidden="true">{item.image === 'horizon' ? <><span>INSPECT / EDIT / VERIFY</span><div class="code-bars"><i/><i/><i/><i/></div><strong>H_</strong><span>LOCAL-FIRST CODING HARNESS</span></> : item.image === 'sloperator' ? <><span>PICTURE / SOUND / ASSEMBLY</span><div class="timeline"><i/><i/><i/><i/><i/></div><strong>S—O</strong><span>THE TIMELINE IS THE CONTRACT</span></> : <><span>PROGRAM / JUDGE / COMPARE</span><div class="bench-grid">{Array.from({length:18}, (_,i)=><i style={`opacity:${.2 + (i%5)*.15}`}/>)}</div><span>ONE PROBLEM AT A TIME</span></>}</div>
+  {item.image === 'sin' ? <div class="specimen sin" aria-hidden="true" style="background:#25283a;color:#edf0ff">
+    <span>STRIX HALO / GFX1151</span>
+    <svg viewBox="0 0 240 180" width="180" height="136" style="position:absolute;right:12px;top:44px" fill="none" stroke="#9bace0" stroke-width="2" opacity=".7">
+      <path d="M106 40V20H146 M124 40V28H167 M142 40V36H188 M178 66H202L222 46H239 M178 86H239 M178 106H202L222 126H239 M106 132V152H146 M124 132V144H166 M142 132V136H186"/>
+      <rect x="86" y="40" width="92" height="92"/>
+      <rect x="97" y="51" width="70" height="70" fill="#333956"/>
+      <path d="M108 62H156V110H108Z M124 62V110 M140 62V110 M108 78H156 M108 94H156"/>
+    </svg>
+    <strong>SIN</strong><span>LOCAL INFERENCE ENGINE</span>
+  </div> : <div class={`specimen ${item.image}`} aria-hidden="true">{item.image === 'horizon' ? <><span>INSPECT / EDIT / VERIFY</span><div class="code-bars"><i/><i/><i/><i/></div><strong>H_</strong><span>LOCAL-FIRST CODING HARNESS</span></> : item.image === 'sloperator' ? <><span>PICTURE / SOUND / ASSEMBLY</span><div class="timeline"><i/><i/><i/><i/><i/></div><strong>S—O</strong><span>THE TIMELINE IS THE CONTRACT</span></> : <><span>PROGRAM / JUDGE / COMPARE</span><div class="bench-grid">{Array.from({length:18}, (_,i)=><i style={`opacity:${.2 + (i%5)*.15}`}/>)}</div><span>ONE PROBLEM AT A TIME</span></>}</div>}
 </article>)}
 </div>
 <p class="artifact-caption">Graphic studies by the studio. These are visual identities, not software screenshots or measured results.</p>
