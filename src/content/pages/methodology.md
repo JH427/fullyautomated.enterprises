@@ -13,6 +13,8 @@ Separate intended capabilities from implemented ones. Roadmap features stay on t
 
 Source can show how a tool is built. A test can establish a specific behavior. A performance claim needs the task, model, configuration, measurement method, and result. None of these automatically proves the others.
 
+Consider [SIN](https://github.com/JH427/SIN), a local inference engine for AMD Strix Halo. One [Phase VI experiment](https://github.com/JH427/SIN/blob/HEAD/experimental/phase6/device/README.md) asked whether predicting an extra token with NextN changed the output. On a Radeon 8060S running Qwen3.6-35B-A3B UD-Q4_K_XL, both serial decoding and NextN matched all 42 expected token IDs across six short prompts. That result says nothing about whether [Horizon Code](/work#horizon-code) can fix a bug. The experimental decoder is separate from the local SIN server the harness can use.
+
 Where a project has public source, the [work index](/work) links it directly. Where evidence is private or unavailable, we say so rather than inventing a public artifact. Small trials do not establish general reliability.
 
 ## Failure belongs in the record
